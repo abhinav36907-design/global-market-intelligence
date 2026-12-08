@@ -1,0 +1,65 @@
+
+project:
+  name: "Global Market Regime & Portfolio Intelligence"
+  version: "1.0.0"
+  reporting_currency: "USD"
+
+data:
+  provider: "yfinance"
+  period: "10y"
+  interval: "1d"
+  auto_adjust: true
+
+assets:
+  us_stocks:
+    - AAPL
+    - MSFT
+    - NVDA
+    - AMZN
+    - GOOGL
+
+  international_stocks:
+    - ASML
+    - TSM
+    - BABA
+
+  equity_etfs:
+    - SPY
+    - QQQ
+    - EFA
+    - EEM
+
+  gold_etfs:
+    - GLD
+    - IAU
+
+market_regime:
+  benchmark: "SPY"
+  clusters: 3
+  lookback_periods:
+    - 21
+    - 63
+    - 200
+
+volatility:
+  forecast_horizon: 21
+  annualization_factor: 252
+  confidence_level: 0.95
+
+portfolio:
+  initial_capital: 10000
+  default_assets:
+    - SPY
+    - QQQ
+    - GLD
+  rebalance_frequency: "monthly"
+
+risk:
+  risk_free_rate: 0.0
+  var_confidence_level: 0.95
+  trading_days: 252
+
+application:
+  dashboard: "streamlit"
+  backend: "fastapi"
+  database: "postgresql"
