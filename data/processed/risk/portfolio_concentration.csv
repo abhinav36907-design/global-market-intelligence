@@ -1,0 +1,4 @@
+Strategy,Latest_Rebalance_Date,Number_Of_Assets_Held,Largest_Asset_Weight,Herfindahl_Index
+Equal_Weight,2026-12-01,14,0.07142857142857142,0.07142857142857142
+Maximum_Sharpe,2026-12-01,6,0.24999999999999448,0.1907049780125502
+Minimum_Variance,2026-12-01,8,0.25,0.20935046697847337

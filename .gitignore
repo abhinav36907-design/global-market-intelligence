@@ -5,7 +5,6 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 data/raw/
-data/processed/
 .env.docker
 *.log
 logs/
