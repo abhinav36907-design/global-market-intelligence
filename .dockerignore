@@ -12,5 +12,5 @@ __pycache__/
 notebooks/
 tests/
 logs/
-data/
+data/raw/
 *.ipynb
