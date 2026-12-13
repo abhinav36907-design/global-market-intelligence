@@ -1,11 +1,21 @@
+# Python environment
 .venv/
 __pycache__/
 *.pyc
+
+# Environment variables and secrets
 .env
-.pytest_cache/
-.ipynb_checkpoints/
-data/raw/
+.env.*
+!.env.example
+
+# Docker
 .env.docker
+
+# Data
+data/raw/
+
+# Logs and testing
 *.log
 logs/
 .pytest_cache/
+.ipynb_checkpoints/
