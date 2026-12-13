@@ -6,8 +6,6 @@ from api.routes.market import router as market_router
 from api.routes.volatility import router as volatility_router
 from api.routes.portfolios import router as portfolios_router
 from api.routes.risk import router as risk_router
-from sqlalchemy import text
-from api.database.connection import engine
 
 app = FastAPI(
     title="Global Market Intelligence API",
@@ -34,25 +32,6 @@ def health_check():
         "timestamp": datetime.now(timezone.utc).isoformat()
     }
 
-@app.get("/db-check")
-def database_check():
-    try:
-        with engine.connect() as connection:
-            count = connection.execute(
-                text("SELECT COUNT(*) FROM assets")
-            ).scalar_one()
-
-        return {
-            "database_connected": True,
-            "database": "PostgreSQL",
-            "assets_count": count
-        }
-
-    except Exception as e:
-        return {
-            "database_connected": False,
-            "error_type": type(e).__name__
-        }
 
 app.include_router(market_router)
 app.include_router(assets_router)
