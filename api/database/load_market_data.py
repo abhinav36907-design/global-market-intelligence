@@ -9,9 +9,12 @@ from api.database.connection import engine, Base
 from api.database.models import MarketPrice
 
 
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+
 def load_market_data():
 
-    file_path = Path("data/processed/global_market_prices.csv")
+    file_path = PROJECT_ROOT / "data" / "processed" / "global_market_prices.csv"
 
     if not file_path.exists():
         raise FileNotFoundError(f"Dataset not found: {file_path}")

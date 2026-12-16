@@ -17,7 +17,7 @@ app = FastAPI(
 @app.get("/")
 def root():
     return {
-        "project": "Global Market Regime & Portfolio Intelligence",
+        "project": "Global Market Intelligence & Portfolio Management System",
         "message": "Backend API is running",
         "version": "1.0.0",
         "documentation": "/docs"

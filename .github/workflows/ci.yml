@@ -1,4 +1,3 @@
-
 name: Global Market Intelligence CI
 
 on:
@@ -12,10 +11,34 @@ permissions:
   packages: write
 
 jobs:
-  build:
-    name: Build and Publish Docker Images
+  quality-checks:
+    name: Python quality checks
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install application and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r dashboard/requirements.txt -r api/requirements.txt pytest httpx pyyaml scipy
+
+      - name: Run automated tests
+        run: pytest -q
+
+      - name: Compile Python modules
+        run: python -m compileall -q api dashboard src tests test_config.py test_db_connection.py
+
+  build:
+    name: Build and publish Docker images
+    needs: quality-checks
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -37,8 +60,7 @@ jobs:
           context: .
           file: api/Dockerfile
           push: ${{ github.event_name == 'push' }}
-          tags: |
-            ghcr.io/${{ github.repository }}-api:latest
+          tags: ghcr.io/${{ github.repository }}-api:latest
 
       - name: Build and publish Dashboard image
         uses: docker/build-push-action@v6
@@ -46,5 +68,4 @@ jobs:
           context: .
           file: dashboard/Dockerfile
           push: ${{ github.event_name == 'push' }}
-          tags: |
-            ghcr.io/${{ github.repository }}-dashboard:latest
+          tags: ghcr.io/${{ github.repository }}-dashboard:latest

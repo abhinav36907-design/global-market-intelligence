@@ -12,10 +12,6 @@ from sqlalchemy import (
 from api.database.connection import Base
 
 
-from sqlalchemy import Column, Integer, String, Date, Numeric
-from sqlalchemy import UniqueConstraint, Index
-from api.database.connection import Base
-
 
 class MarketPrice(Base):
     __tablename__ = "market_prices"

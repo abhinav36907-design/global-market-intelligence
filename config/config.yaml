@@ -1,6 +1,6 @@
 
 project:
-  name: "Global Market Regime & Portfolio Intelligence"
+  name: "Global Market Intelligence & Portfolio Management System"
   version: "1.0.0"
   reporting_currency: "USD"
 
@@ -35,7 +35,7 @@ assets:
 
 market_regime:
   benchmark: "SPY"
-  clusters: 3
+  clusters: 2
   lookback_periods:
     - 21
     - 63

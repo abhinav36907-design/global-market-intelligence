@@ -1,4 +1,5 @@
 
+import json
 import numpy as np
 import pandas as pd
 import joblib
@@ -419,6 +420,23 @@ def main():
         MODEL_DIR / "xgboost_volatility_model.pkl"
     )
 
+    # Save the booster in XGBoost's portable JSON model format as well as
+    # the Python bundle retained for backward compatibility.
+    model.save_model(str(MODEL_DIR / "xgboost_volatility_model.json"))
+
+    metadata = {
+        "numeric_features": NUMERIC_FEATURES,
+        "asset_categories": sorted(train["Asset"].unique()),
+        "feature_columns": list(X_train.columns),
+        "target": TARGET,
+        "forecast_horizon_trading_days": 21,
+        "training_data_cutoff": str(train["target_end_date"].max().date()),
+        "model_format": "XGBoost JSON"
+    }
+    with (MODEL_DIR / "xgboost_volatility_model_metadata.json").open("w", encoding="utf-8") as file:
+        json.dump(metadata, file, indent=2)
+
+
     # ========================================================
     # DISPLAY RESULTS
     # ========================================================
@@ -437,7 +455,9 @@ def main():
     print("- volatility_model_comparison.csv")
     print("- volatility_per_asset_metrics.csv")
     print("- volatility_feature_importance.csv")
-    print("- xgboost_volatility_model.pkl")
+    print("- xgboost_volatility_model.pkl (Python compatibility bundle)")
+    print("- xgboost_volatility_model.json (portable XGBoost model)")
+    print("- xgboost_volatility_model_metadata.json")
 
     print("\nXGBOOST VOLATILITY FORECASTING COMPLETED")
 

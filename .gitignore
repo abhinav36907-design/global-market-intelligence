@@ -1,5 +1,6 @@
 # Python environment
 .venv/
+venv/
 __pycache__/
 *.pyc
 
@@ -7,6 +8,7 @@ __pycache__/
 .env
 .env.*
 !.env.example
+!.env.docker.example
 
 # Docker
 .env.docker

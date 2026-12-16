@@ -12,6 +12,7 @@ RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -r requirements.txt
 
 COPY dashboard/ ./dashboard/
+COPY data/processed/ ./data/processed/
 
 RUN useradd --create-home appuser \
     && chown -R appuser:appuser /app

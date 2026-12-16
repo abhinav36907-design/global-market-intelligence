@@ -17,6 +17,27 @@ services:
       timeout: 5s
       retries: 5
 
+  db-init:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    container_name: global-market-db-init
+    restart: "no"
+    env_file:
+      - .env.docker
+    command:
+      - sh
+      - -c
+      - >-
+        python -m api.database.init_db &&
+        python -m api.database.seed_assets &&
+        python -m api.database.load_market_data
+    volumes:
+      - ./data/processed:/app/data/processed:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
   api:
     build:
       context: .
@@ -30,8 +51,8 @@ services:
     volumes:
       - ./data/processed:/app/data/processed:ro
     depends_on:
-      db:
-        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
     healthcheck:
       test:
         - CMD
@@ -52,10 +73,6 @@ services:
       - "8501:8501"
     volumes:
       - ./data/processed:/app/data/processed:ro
-      - ./data/raw:/app/data/raw:ro
-    depends_on:
-      api:
-        condition: service_healthy
 
 volumes:
   postgres_data:
